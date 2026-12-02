@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Time Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 30px;
+        }
+        .title-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .title-container h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: bold;
+            color: #000000;
+        }
+        .title-container h3 {
+            margin: 5px 0 0 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: #000000;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        th, td {
+            border: 1px solid #a1a1a1;
+            padding: 10px 4px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 13px;
+            color: #000000;
+        }
+        th {
+            background-color: #dbeafe;
+            font-weight: bold;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .day-cell {
+            background-color: #fef3c7;
+            font-weight: bold;
+            width: 70px;
+        }
+        .break-cell {
+            background-color: #fef3c7;
+            font-weight: rbold;
+            width: 65px; 
+        }
+        .lab-cell {
+            background-color: #d9f2e6;
+            font-weight: bold;
+        }
+        .evs-cell {
+            background-color: #eee2ff;
+            font-weight: bold;
+        }
+        td:empty {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="title-container">
+        <h2>Time Table</h2>
+        <h3>V Sem, B Section</h3>
+    </div>
+
+    <table>
+        <!-- TIME HEADERS -->
+        <tr>
+            <th>Time<br>Day</th>
+            <th>8:00<br>to<br>9:00</th>
+            <th>9:00<br>to<br>10:00</th>
+            <th>10:00<br>to<br>10:30</th>
+            <th>10:30<br>to<br>11:30</th>
+            <th>11:30<br>to<br>12:30</th>
+            <th>12:30<br>to<br>1:30</th>
+            <th>1:30<br>to<br>2:30</th>
+            <th>2:30<br>to<br>3:30</th>
+            <th>3:30<br>to<br>4:30</th>
+            <th>4:30<br>to<br>5:30</th>
+        </tr>
+
+        <!-- MONDAY -->
+        <tr>
+            <td rowspan="3" class="day-cell">Mon</td>
+            <td>CNS</td>
+            <td>TOC</td>
+            <td rowspan="3" class="break-cell">Break</td>
+            <td>AI</td>
+            <td>SE</td>
+            <td>RM</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>KNP</td>
+            <td>SHG</td>
+            <td>MJ</td>
+            <td>MH</td>
+            <td>PKH</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>523</td>
+            <td>523</td>
+            <td>523</td>
+            <td>523</td>
+            <td>523</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <!-- TUESDAY -->
+        <tr>
+            <td rowspan="3" class="day-cell">Tue</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>AI</td>
+            <td>SE</td>
+            <td>TOC</td>
+            <td>CNS</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>MJ</td>
+            <td>MH</td>
+            <td>SHG</td>
+            <td>KNP</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>521</td>
+            <td>521</td>
+            <td>521</td>
+            <td>521</td>
+            <td></td>
+        </tr>
+
+        <!-- WEDNESDAY -->
+        <tr>
+            <td rowspan="3" class="day-cell">Wed</td>
+            <td>RM</td>
+            <td>SE</td>
+            <td rowspan="3" class="break-cell">Break</td>
+            <td>TOC</td>
+            <td>AI</td>
+            <td></td>
+            <td colspan="2" class="lab-cell">WT Lab</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>PKH</td>
+            <td>MH</td>
+            <td>SHG</td>
+            <td>MJ</td>
+            <td></td>
+            <td colspan="2" class="lab-cell">B1 + B2</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>523</td>
+            <td>523</td>
+            <td>523</td>
+            <td>523</td>
+            <td></td>
+            <td colspan="2" class="lab-cell">503</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <!-- THURSDAY -->
+        <tr>
+            <td rowspan="3" class="day-cell">Thu</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="evs-cell">EVS</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="evs-cell">KRS</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="evs-cell">Online</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <!-- FRIDAY -->
+        <tr>
+            <td rowspan="3" class="day-cell">Fri</td>
+            <td colspan="2" class="lab-cell">CNS LAB</td>
+            <td rowspan="3" class="break-cell">Break</td>
+            <td>TOC</td>
+            <td>CNS</td>
+            <td></td>
+            <td></td>
+            <td>RM</td>
+            <td>SE</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td colspan="2" class="lab-cell">B1 + B2</td>
+            <td>SHG</td>
+            <td>KNP</td>
+            <td></td>
+            <td></td>
+            <td>PKH</td>
+            <td>MH</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td colspan="2" class="lab-cell">527 B</td>
+            <td>527C</td>
+            <td>527</td>
+            <td></td>
+            <td></td>
+            <td>527</td>
+            <td>527C</td>
+            <td></td>
+        </tr>
+    </table>
+
+</body>
+</html>

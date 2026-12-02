@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>JSON Converter</title>
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background: lightgray;
+}
+textarea, button {
+    margin: 8px;
+    padding: 8px;
+}
+textarea {
+    width: 80%;
+    height: 120px;
+}
+button {
+    background: blue;
+    color: white;
+    border: 0;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h2>JSON Converter</h2>
+
+<textarea id="data" placeholder="Enter JSON or CSV or String"></textarea><br>
+
+<button onclick="obj()">JSON to Object</button>
+<button onclick="date()">JSON to Date</button>
+<button onclick="csv()">JSON to CSV</button>
+<button onclick="json()">CSV to JSON</button>
+<button onclick="hash()">SHA-256 Hash</button>
+
+<br>
+
+<textarea id="output" placeholder="Output will appear here"></textarea>
+
+<script>
+const data = document.getElementById("data");
+const output = document.getElementById("output");
+
+function obj() {
+    try {
+        let result = JSON.parse(data.value);
+        output.value = JSON.stringify(result, null, 2);
+    } catch(e) {
+        output.value = "Invalid JSON";
+    }
+}
+
+function date() {
+    try {
+        let result = JSON.parse(data.value);
+        output.value = new Date(result.date).toString();
+    } catch(e) {
+        output.value = "Invalid Date JSON";
+    }
+}
+
+function csv() {
+    try {
+        let x = JSON.parse(data.value);
+        let s = Object.keys(x[0]).join(",") + "\n";
+        x.forEach(a => {
+            s += Object.values(a).join(",") + "\n";
+        });
+        output.value = s;
+    } catch(e) {
+        output.value = "Invalid JSON";
+    }
+}
+
+function json() {
+    let l = data.value.trim().split("\n");
+    let k = l[0].split(",");
+    let x = [];
+
+    for(let i = 1; i < l.length; i++) {
+        let v = l[i].split(",");
+        let o = {};
+
+        for(let j = 0; j < k.length; j++) {
+            o[k[j]] = v[j];
+        }
+        x.push(o);
+    }
+
+    output.value = JSON.stringify(x, null, 2);
+}
+
+async function hash() {
+    let str = data.value;
+    let bytes = new TextEncoder().encode(str);
+    let result = await crypto.subtle.digest("SHA-256", bytes);
+
+    let hash = Array.from(new Uint8Array(result))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+
+    output.value = "Hash: " + hash;
+}
+</script>
+
+</body>
+</html>

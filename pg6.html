@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+<style>
+body {
+  background: #FFFFFF;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+.calculator {
+  background: #E5D5D3;
+  width: 330px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 2px solid #C4B2B0;
+  box-shadow: 0 12px 28px rgba(196, 178, 176, 0.3);
+}
+h2 {
+  text-align: left;
+  color: #5A4E4D;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 0;
+}
+#display {
+  width: 100%;
+  box-sizing: border-box;
+  height: 50px;
+  font-size: 28px;
+  text-align: right;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  background: #F8F5F5;
+  border: 2px solid #C4B2B0;
+  color: #5A4E4D;
+  border-radius: 6px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+button {
+  height: 55px;
+  font-size: 17px;
+  background: #F4ECEB;
+  border: 1px solid #C4B2B0;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #5A4E4D;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+button:hover {
+  background: #EBE0DF;
+}
+button:nth-child(4),
+button:nth-child(9),
+button:nth-child(14),
+button:nth-child(18),
+button:nth-child(19) {
+  background: #EFE2E0;
+}
+button:nth-child(4):hover,
+button:nth-child(9):hover,
+button:nth-child(14):hover,
+button:nth-child(18):hover,
+button:nth-child(19):hover {
+  background: #E5D5D3;
+}
+.equal {
+  grid-row: span 2;
+  height: 118px;
+  background: #DECBC9;
+  color: #5A4E4D;
+  border-color: #BBA8A6;
+}
+.equal:hover {
+  background: #D2BEBC;
+}
+.zero {
+  grid-column: span 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <h2>Calculator</h2>
+
+  <input type="text" id="display" value="0" readonly>
+
+  <div class="buttons">
+    <button onclick="digit('7')">7</button>
+    <button onclick="digit('8')">8</button>
+    <button onclick="digit('9')">9</button>
+    <button onclick="setOp('/')">/</button>
+    <button onclick="clearEntry()">CE</button>
+
+    <button onclick="digit('4')">4</button>
+    <button onclick="digit('5')">5</button>
+    <button onclick="digit('6')">6</button>
+    <button onclick="setOp('*')">*</button>
+    <button onclick="clearAll()">C</button>
+
+    <button onclick="digit('1')">1</button>
+    <button onclick="digit('2')">2</button>
+    <button onclick="digit('3')">3</button>
+    <button onclick="setOp('-')">-</button>
+    <button class="equal" onclick="cal()">=</button>
+
+    <button class="zero" onclick="digit('0')">0</button>
+    <button onclick="digit('.')">.</button>
+    <button onclick="setOp('+')">+</button>
+    <button onclick="setOp('%')">%</button>
+  </div>
+</div>
+
+<script>
+let currentInput = "0";
+let previousInput = "";
+let selectedOp = null;
+let resetDisplay = false;
+
+const display = document.getElementById("display");
+
+function digit(num) {
+  if (resetDisplay || currentInput === "0") {
+    if (num === ".") {
+      currentInput = "0.";
+    } else {
+      currentInput = num;
+    }
+    resetDisplay = false;
+  } else {
+    if (num === "." && currentInput.includes(".")) return;
+    currentInput += num;
+  }
+  updateDisplay();
+}
+
+function setOp(op) {
+  if (selectedOp && !resetDisplay) {
+    cal();
+  }
+  previousInput = currentInput;
+  selectedOp = op;
+  resetDisplay = true;
+  updateDisplay();
+}
+
+function cal() {
+  if (!selectedOp || resetDisplay) return;
+
+  let result;
+  const prev = parseFloat(previousInput);
+  const current = parseFloat(currentInput);
+
+  if (isNaN(prev) || isNaN(current)) return;
+
+  switch (selectedOp) {
+    case '+': result = prev + current; break;
+    case '-': result = prev - current; break;
+    case '*': result = prev * current; break;
+    case '/':
+      result = current === 0 ? "Error" : prev / current;
+      break;
+    case '%': result = prev % current; break;
+    default: return;
+  }
+
+  currentInput = result.toString();
+  selectedOp = null;
+  resetDisplay = true;
+  updateDisplay();
+}
+
+function clearAll() {
+  currentInput = "0";
+  previousInput = "";
+  selectedOp = null;
+  resetDisplay = false;
+  updateDisplay();
+}
+
+function clearEntry() {
+  currentInput = "0";
+  resetDisplay = false;
+  updateDisplay();
+}
+
+function updateDisplay() {
+  if (currentInput.length > 12 && !isNaN(currentInput)) {
+    currentInput = parseFloat(currentInput).toPrecision(10).toString();
+  }
+
+  if (selectedOp && !resetDisplay) {
+    display.value = previousInput + selectedOp + currentInput;
+  } else if (selectedOp && resetDisplay) {
+    display.value = previousInput + selectedOp;
+  } else {
+    display.value = currentInput;
+  }
+}
+</script>
+
+</body>
+</html>
