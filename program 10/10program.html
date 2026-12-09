@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Methods</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="usn">USN: 1BI24CS099</div>
+
+    <h1>AJAX Methods</h1>
+
+    <div class="box">
+        <h3>a) AJAX without jQuery</h3>
+        <button onclick="loadText()">Load Text</button>
+        <p id="result1"></p>
+    </div>
+
+    <div class="box">
+        <h3>b) AJAX with jQuery</h3>
+        <button onclick="loadTextJQuery()">Load Text</button>
+        <p id="result2"></p>
+    </div>
+
+    <div class="box">
+        <h3>c) getJSON() Method</h3>
+        <button onclick="loadJSON()">Load JSON</button>
+        <p id="result3"></p>
+    </div>
+
+    <div class="box">
+        <h3>d) parseJSON() Method</h3>
+        <button onclick="parseJSON()">Parse JSON</button>
+        <p id="result4"></p>
+    </div>
+
+</div>
+
+<script>
+
+function loadText() {
+    var xhr = new XMLHttpRequest();
+
+    xhr.open("GET", "data.txt", true);
+
+    xhr.onload = function() {
+        if (xhr.status === 200) {
+            document.getElementById("result1").innerHTML = xhr.responseText;
+        } else {
+            document.getElementById("result1").innerHTML = "Error loading text";
+        }
+    };
+
+    xhr.onerror = function() {
+        document.getElementById("result1").innerHTML = "Unable to load data.txt";
+    };
+
+    xhr.send();
+}
+
+function loadTextJQuery() {
+    $.ajax({
+        url: "data.txt",
+        method: "GET",
+        success: function(data) {
+            $("#result2").html(data);
+        },
+        error: function() {
+            $("#result2").html("Error loading text");
+        }
+    });
+}
+
+function loadJSON() {
+    $.getJSON("data.json", function(data) {
+        $("#result3").html(
+            "Name: " + data.name + "<br>" +
+            "Age: " + data.age + "<br>" +
+            "Course: " + data.course
+        );
+    }).fail(function() {
+        $("#result3").html("Error loading JSON");
+    });
+}
+
+function parseJSON() {
+    var jsonString = '{"name":"Rahul","age":21,"course":"CSE"}';
+
+    var data = $.parseJSON(jsonString);
+
+    $("#result4").html(
+        "Name: " + data.name + "<br>" +
+        "Age: " + data.age + "<br>" +
+        "Course: " + data.course
+    );
+}
+
+</script>
+
+</body>
+</html>
